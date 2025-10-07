@@ -1,26 +1,46 @@
+/* src/app/globals.css */
 @import "tailwindcss";
+/* Diretiva @theme do Tailwind v4 para definir todo o nosso Design System */
+@theme {
+  /* Cores (não há paleta de cores padrão na v4, nós definimos tudo) */
+  --color-brand-teal: 190 38% 36%; /* #3B7C80 [cite: 128] */
+  --color-brand-wine: 337 51% 36%; /* #8B2E4A [cite: 129] */
+  --color-off-white: 240 10% 98%;  /* #F8F8F8 [cite: 130] */
+  
+  /* Variáveis para shadcn/ui e semântica do projeto */
+  --background: var(--color-off-white);
+  --foreground: 222.2 84% 4.9%;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+
+  --primary: var(--color-brand-teal);
+  --primary-foreground: 210 40% 98%;
+
+  --secondary: var(--color-brand-wine);
+  --secondary-foreground: 210 40% 98%;
+  
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 222.2 84% 4.9%;
+
+  /* Raio da Borda */
+  --radius: 0.5rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* No v4, as diretivas clássicas são simplificadas.
+  O novo motor do Tailwind com o plugin para Next.js cuidará de injetar
+  a base, componentes e utilitários de forma mais otimizada.
+*/
